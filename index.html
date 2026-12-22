@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaisaPair · UPI review lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#102f31;font:16px/1.45 'Segoe UI',sans-serif}
+main{max-width:1040px;margin:32px auto;padding:0 20px}header,.meter,.route,.peers,nav{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+header{border-bottom:1px solid #b7c8c4;padding-bottom:14px}header b{font-size:24px;letter-spacing:-.8px}small,header span{color:#496462}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-1.7px;margin:30px 0 12px}h2{font-size:23px;margin:4px 0 16px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}article,footer{background:white;border:1px solid #d9ded7;padding:22px;border-radius:15px}
+nav{justify-content:flex-start}button{font:inherit;border:1px solid #95b0a7;background:transparent;color:#133a35;border-radius:30px;padding:8px 18px;cursor:pointer}
+button[aria-pressed=true]{background:#114741;color:white}.route{font-size:14px;background:#eff5f0;padding:13px 10px;border-radius:8px}
+.peers span{border:1px solid #bcd2cd;padding:5px 9px;border-radius:7px;font-size:14px}
+.timing,.tag{color:#076854;font-weight:600;font-size:14px}.tag{letter-spacing:1px}article+article .timing,article+article .tag{color:#a24310}
+.meter b{font-size:32px;letter-spacing:-1px}progress{width:100%;accent-color:#057c69}progress.hot{accent-color:#bc581e}
+.ask{background:#f5f4ee;border-radius:8px;padding:14px;margin:16px 0}.ask p{margin:3px 0}
+summary,a{cursor:pointer;color:#006d61;font-weight:600}li{margin:7px 0}footer{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:10px 12px;text-align:right;border-bottom:1px solid #dbe3de}th:first-child{text-align:left}footer p{font-size:14px}
+@media(max-width:730px){section{grid-template-columns:1fr}article,footer{padding:14px}td,th{padding:8px}main{padding:0 12px}}
+</style>
+<main><header><b>PaisaPair</b><span>UPI review lab &nbsp; / &nbsp; Synthetic data only</span></header>
+<h1>Same ₹3,000. Different histories.</h1>
+<p>Two senders pool six receipts of ₹600 each. Only the timing of other payers’ incoming funds changes.
+Switch models to see what the payment graph adds.</p>
+<nav><button id="sender" aria-pressed="false">Sender only</button><button id="graph" aria-pressed="true">With graph</button></nav>
+<p id="caption" aria-live="polite"></p><section>
+    <article>
+      <span class="tag">CASE A</span>
+      <h2>Kirana settlement</h2>
+      <div class="route"><span>6 payers</span> → <span>Sender</span> → <span>₹3,000</span> → <b>Payee</b></div>
+      <p>Other accounts paying the same destination</p>
+      <div class="peers"><span>Peer 1</span><span>Peer 2</span><span>Peer 3</span><span>Peer 4</span></div>
+      <p class="timing">Older receipts · 120–125 min before payout</p>
+      <div class="meter"><b id="value0"></b><span id="decision0"></span></div>
+      <progress max="1" id="bar0"></progress>
+      <small>Model score · uncalibrated</small>
+      <div class="ask"><b>Local model draft</b><p>Why do you need a supplier invoice?</p>
+      <small>Reviewer check · Does a supplier invoice match this payout?</small></div>
+      <details><summary>Evidence and retrieved notes</summary>
+      <ol><li>6 payers credited the sender before this transfer.</li><li>0 of 4 prior senders received most credits within an hour of paying this destination.</li></ol><ul><li><a href="https://www.npci.org.in/product/myupi.html" target="_blank" rel="noopener">NPCI · MyUPI ↗</a><br>Check the intended payee and beneficiary details before authorising a payment.</li><li>Synthetic comparison · merchant<br>A kirana shop may pool receipts to pay a shared wholesale supplier. Check for a supplier invoice.</li></ul></details>
+    </article>
+    <article>
+      <span class="tag">CASE B</span>
+      <h2>Possible relay</h2>
+      <div class="route"><span>6 payers</span> → <span>Sender</span> → <span>₹3,000</span> → <b>Payee</b></div>
+      <p>Other accounts paying the same destination</p>
+      <div class="peers"><span>Peer 1</span><span>Peer 2</span><span>Peer 3</span><span>Peer 4</span></div>
+      <p class="timing">Recent receipts · 12–17 min before payout</p>
+      <div class="meter"><b id="value1"></b><span id="decision1"></span></div>
+      <progress max="1" id="bar1"></progress>
+      <small>Model score · uncalibrated</small>
+      <div class="ask"><b>Local model draft</b><p>Who requested the transfer?</p>
+      <small>Reviewer check · Was the sender asked to forward funds for someone else?</small></div>
+      <details><summary>Evidence and retrieved notes</summary>
+      <ol><li>6 payers credited the sender before this transfer.</li><li>4 of 4 prior senders received most credits within an hour of paying this destination.</li></ol><ul><li><a href="https://m.rbi.org.in/financialeducation/FLW2026/English/69652_RBI%20FLW%20Money%20Mule%20POSM_Poster%20A3.pdf" target="_blank" rel="noopener">RBI · Money mule awareness ↗</a><br>Forwarding funds for a stranger may involve a money mule. Check who requested the transfer.</li><li>Synthetic comparison · merchant<br>A kirana shop may pool receipts to pay a shared wholesale supplier. Check for a supplier invoice.</li></ul></details>
+    </article>
+</section><footer><h2>Held-out results · 600 synthetic payments</h2>
+<table><thead><tr><th>Model</th><th>Average precision</th><th>Relays found</th><th>False alarms</th><th>Shop false alarms</th></tr></thead>
+<tbody><tr><th>Sender only</th><td>0.319</td><td>34 / 86</td><td>63</td><td>43 / 160</td></tr><tr><th>With graph</th><td>0.572</td><td>48 / 86</td><td>33</td><td>21 / 160</td></tr>
+</tbody></table>
+<p>Each model targets a 15% review rate on the validation set. Actual test volumes differ. Model scores are for review prioritisation only. Synthetic labels and patterns were designed together. Real-world performance is unknown.</p>
+<small>This offline replay uses saved Qwen questions and graph outputs. The switch changes scoring only. No account is classified as guilty and no payment is executed or blocked.</small></footer></main>
+<script>
+const report={"seed": 47, "train": 1800, "validation": 600, "test": 600, "test_positives": 86, "validation_budget": 0.15, "sender": {"average_precision": 0.3188, "threshold": 0.35021, "flagged": 97, "true_positives": 34, "false_positives": 63, "missed": 52, "precision": 0.3505, "recall": 0.3953, "shop_false_alarms": 43, "shops": 160, "pair": [0.40289, 0.40289]}, "graph": {"average_precision": 0.5723, "threshold": 0.443884, "flagged": 81, "true_positives": 48, "false_positives": 33, "missed": 38, "precision": 0.5926, "recall": 0.5581, "shop_false_alarms": 21, "shops": 160, "pair": [0.01858, 0.72573]}};
+const element=id=>document.getElementById(id);
+function show(key){
+ const m=report[key];
+ for (const k of ['sender','graph']) element(k).setAttribute('aria-pressed',String(k===key));
+ element('caption').textContent=(key==='graph'?'The model aggregates other payers’ histories.':'The sender looks identical in both cases.')+' Review threshold: '+m.threshold.toFixed(3);
+ m.pair.forEach((x,i)=>{
+   element('value'+i).textContent=x.toFixed(3);
+   element('decision'+i).textContent=x>=m.threshold?'Prioritise for review':'Below review threshold';
+   element('bar'+i).value=x;
+   element('bar'+i).classList.toggle('hot',x>=m.threshold);
+ })
+}
+for(const k of ['sender','graph']) element(k).onclick=()=>show(k);
+show('graph');
+</script></html>

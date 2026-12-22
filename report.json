@@ -1,0 +1,40 @@
+{
+  "seed": 47,
+  "train": 1800,
+  "validation": 600,
+  "test": 600,
+  "test_positives": 86,
+  "validation_budget": 0.15,
+  "sender": {
+    "average_precision": 0.3188,
+    "threshold": 0.35021,
+    "flagged": 97,
+    "true_positives": 34,
+    "false_positives": 63,
+    "missed": 52,
+    "precision": 0.3505,
+    "recall": 0.3953,
+    "shop_false_alarms": 43,
+    "shops": 160,
+    "pair": [
+      0.40289,
+      0.40289
+    ]
+  },
+  "graph": {
+    "average_precision": 0.5723,
+    "threshold": 0.443884,
+    "flagged": 81,
+    "true_positives": 48,
+    "false_positives": 33,
+    "missed": 38,
+    "precision": 0.5926,
+    "recall": 0.5581,
+    "shop_false_alarms": 21,
+    "shops": 160,
+    "pair": [
+      0.01858,
+      0.72573
+    ]
+  }
+}

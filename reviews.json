@@ -1,0 +1,44 @@
+[
+  {
+    "first_choice": "A",
+    "evidence": [
+      {
+        "tool": "sender receipts",
+        "observation": "6 payers credited the sender before this transfer."
+      },
+      {
+        "tool": "peer timing",
+        "observation": "0 of 4 prior senders received most credits within an hour of paying this destination."
+      }
+    ],
+    "search": "kirana supplier invoice intended payee beneficiary details",
+    "sources": [
+      "payee",
+      "supplier"
+    ],
+    "question": "Why do you need a supplier invoice?",
+    "generated": true,
+    "basis": "supplier"
+  },
+  {
+    "first_choice": "A",
+    "evidence": [
+      {
+        "tool": "sender receipts",
+        "observation": "6 payers credited the sender before this transfer."
+      },
+      {
+        "tool": "peer timing",
+        "observation": "4 of 4 prior senders received most credits within an hour of paying this destination."
+      }
+    ],
+    "search": "forwarding funds for a stranger transfer shared supplier invoice",
+    "sources": [
+      "relay",
+      "supplier"
+    ],
+    "question": "Who requested the transfer?",
+    "generated": true,
+    "basis": "relay"
+  }
+]

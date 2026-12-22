@@ -1,0 +1,242 @@
+{
+  "letters": {
+    "n": 16,
+    "correct": 9,
+    "abstentions": 0,
+    "median_ms": 2072.86,
+    "rows": [
+      {
+        "question": "How many UPI payments were evaluated?",
+        "expected": "UPI",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 3228.88
+      },
+      {
+        "question": "How many Bitcoin transfers were tested?",
+        "expected": "BTC",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 2562.97
+      },
+      {
+        "question": "What is the graph model recall for synthetic shops and relays?",
+        "expected": "UPI",
+        "first": "BTC",
+        "choice": "BTC",
+        "ms": 2236.31
+      },
+      {
+        "question": "What is the random forest recall on the blockchain?",
+        "expected": "BTC",
+        "first": "BTC",
+        "choice": "BTC",
+        "ms": 2177.15
+      },
+      {
+        "question": "Where are the kirana false alarms?",
+        "expected": "UPI",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 2019.72
+      },
+      {
+        "question": "Which Elliptic results count false positives?",
+        "expected": "BTC",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 2125.69
+      },
+      {
+        "question": "Show the sender-only baseline.",
+        "expected": "UPI",
+        "first": "BTC",
+        "choice": "BTC",
+        "ms": 1876.57
+      },
+      {
+        "question": "Show the 94-feature baseline.",
+        "expected": "BTC",
+        "first": "BTC",
+        "choice": "BTC",
+        "ms": 2114.22
+      },
+      {
+        "question": "How many simulated money relays were missed?",
+        "expected": "UPI",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 2788.11
+      },
+      {
+        "question": "How many transactions have unknown class labels?",
+        "expected": "BTC",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 2512.52
+      },
+      {
+        "question": "How many shops are in the simulated portfolio?",
+        "expected": "UPI",
+        "first": "BTC",
+        "choice": "UPI",
+        "ms": 1913.03
+      },
+      {
+        "question": "What occurred in steps 43 through 49?",
+        "expected": "BTC",
+        "first": "BTC",
+        "choice": "BTC",
+        "ms": 1877.39
+      },
+      {
+        "question": "Find the payment simulation with 600 test examples.",
+        "expected": "UPI",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 2031.51
+      },
+      {
+        "question": "Find the real transaction dataset with 49 snapshots.",
+        "expected": "BTC",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 1996.32
+      },
+      {
+        "question": "Is the matched merchant pair included?",
+        "expected": "UPI",
+        "first": "BTC",
+        "choice": "BTC",
+        "ms": 1945.46
+      },
+      {
+        "question": "What data was used for the Weber paper replication?",
+        "expected": "BTC",
+        "first": "BTC",
+        "choice": "BTC",
+        "ms": 1915.46
+      }
+    ]
+  },
+  "names": {
+    "n": 16,
+    "correct": 8,
+    "abstentions": 1,
+    "median_ms": 2115.11,
+    "rows": [
+      {
+        "question": "How many UPI payments were evaluated?",
+        "expected": "UPI",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 2004.1
+      },
+      {
+        "question": "How many Bitcoin transfers were tested?",
+        "expected": "BTC",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 1942.82
+      },
+      {
+        "question": "What is the graph model recall for synthetic shops and relays?",
+        "expected": "UPI",
+        "first": "BTC",
+        "choice": "BTC",
+        "ms": 2055.39
+      },
+      {
+        "question": "What is the random forest recall on the blockchain?",
+        "expected": "BTC",
+        "first": "BTC",
+        "choice": "BTC",
+        "ms": 2110.78
+      },
+      {
+        "question": "Where are the kirana false alarms?",
+        "expected": "UPI",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 1924.77
+      },
+      {
+        "question": "Which Elliptic results count false positives?",
+        "expected": "BTC",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 1831.52
+      },
+      {
+        "question": "Show the sender-only baseline.",
+        "expected": "UPI",
+        "first": "BTC",
+        "choice": "UPI",
+        "ms": 1853.62
+      },
+      {
+        "question": "Show the 94-feature baseline.",
+        "expected": "BTC",
+        "first": "BTC",
+        "choice": "BTC",
+        "ms": 1721.06
+      },
+      {
+        "question": "How many simulated money relays were missed?",
+        "expected": "UPI",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 2119.43
+      },
+      {
+        "question": "How many transactions have unknown class labels?",
+        "expected": "BTC",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 2430.68
+      },
+      {
+        "question": "How many shops are in the simulated portfolio?",
+        "expected": "UPI",
+        "first": "BTC",
+        "choice": "UPI",
+        "ms": 2574.61
+      },
+      {
+        "question": "What occurred in steps 43 through 49?",
+        "expected": "BTC",
+        "first": "BTC",
+        "choice": "UPI",
+        "ms": 2225.74
+      },
+      {
+        "question": "Find the payment simulation with 600 test examples.",
+        "expected": "UPI",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 2218.07
+      },
+      {
+        "question": "Find the real transaction dataset with 49 snapshots.",
+        "expected": "BTC",
+        "first": "UPI",
+        "choice": "UPI",
+        "ms": 2267.12
+      },
+      {
+        "question": "Is the matched merchant pair included?",
+        "expected": "UPI",
+        "first": "BTC",
+        "choice": "BTC",
+        "ms": 2371.52
+      },
+      {
+        "question": "What data was used for the Weber paper replication?",
+        "expected": "BTC",
+        "first": "BTC",
+        "choice": "abstain",
+        "ms": 2423.28
+      }
+    ]
+  }
+}

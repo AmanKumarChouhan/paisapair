@@ -5,6 +5,8 @@ from pathlib import Path
 from agents import SOURCES
 
 report = json.loads(Path('report.json').read_text())
+btc = json.loads(Path('elliptic_report.json').read_text())
+router = json.loads(Path('routing_report.json').read_text())
 traces = json.loads(Path('reviews.json').read_text())
 notes = {s[0]:s for s in SOURCES}
 
@@ -43,8 +45,51 @@ def row(name, key):
     return f"<tr><th>{name}</th><td>{m['average_precision']:.3f}</td><td>{m['true_positives']} / {report['test_positives']}</td><td>{m['false_positives']}</td><td>{m['shop_false_alarms']} / {m['shops']}</td></tr>"
 
 
+def bitcoin_panel():
+    names = [('local','Local only'),('incoming','Local + incoming'),('published','All published')]
+    rows = []
+    for key,title in names:
+        model = btc['models'][key]
+        full = model['overall']
+        rows.append(f"""<tr><th>{title}</th><td>{full['precision']:.3f}</td>
+        <td>{full['recall']:.3f}</td><td><b>{full['f1']:.3f}</b></td>
+        <td>{full['average_precision']:.3f}</td><td>{full['missed']}</td></tr>""")
+    drift = ''.join(f"""<tr><th>{title}</th><td>{btc['models'][key]['steps_35_42']['f1']:.3f}</td>
+        <td>{btc['models'][key]['steps_43_49']['f1']:.3f}</td></tr>""" for key,title in names)
+    return f"""<div id="btc">
+    <h2>Bitcoin · Elliptic benchmark</h2>
+    <p>Separate experiment on {btc['nodes']:,} real Bitcoin transactions. Training used {btc['train']:,}
+    labelled transactions in steps 1–34. Evaluation used {btc['test']:,} in steps 35–49, including
+    {btc['test_illicit']:,} labelled illicit. We excluded {btc['unknown']:,} unknown labels from fitting and scoring.</p>
+    <footer><h2>What do graph features add?</h2>
+    <table><thead><tr><th>Random forest</th><th>Precision</th><th>Recall</th><th>F1</th>
+    <th>Average precision</th><th>Missed</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
+    <p>Local uses 94 features. Incoming adds the count and mean features of direct predecessors.
+    The full release also uses outgoing neighbours, which may only become visible later.
+    All three runs are retrospective. They do not validate the UPI model.</p></footer>
+    <footer><h2>How stable is illicit-class F1?</h2>
+    <table><thead><tr><th>Inputs</th><th>Steps 35–42</th><th>Steps 43–49</th></tr></thead>
+    <tbody>{drift}</tbody></table>
+    <p>The models stay fixed across both periods. Inspect late performance before relying on pooled metrics.</p>
+    <a href="https://arxiv.org/abs/1908.02591">Paper ↗</a> &nbsp; <a href="https://www.kaggle.com/datasets/ellipticco/elliptic-data-set">Dataset ↗</a></footer></div>"""
+
+
+def routing_panel():
+    rows = ''.join(f"""<tr><th>{title}</th><td>{router[k]['correct']} / {router[k]['n']}</td>
+    <td>{router[k]['abstentions']}</td><td>{router[k]['median_ms']:.0f} ms</td></tr>"""
+                   for k,title in [('letters','A or B'),('names','UPI or BTC')])
+    return f"""<div id="router"><h2>Can Qwen choose the right report?</h2>
+    <p>We tested two tool menus on the same 16 questions, split evenly between synthetic UPI and real Bitcoin.
+    A wrong choice could put the right statistic against the wrong population.</p>
+    <footer><table><thead><tr><th>Tool labels</th><th>Correct</th><th>Abstentions</th><th>Median latency</th>
+    </tr></thead><tbody>{rows}</tbody></table>
+    <p>Local Qwen2.5-0.5B-Instruct, one CPU run after warmup. Abstentions count as incorrect.
+    The report reader returns nothing when the chosen tool disagrees with the user-selected domain.
+    The numbers measure routing, not fraud detection or the quality of generated answers.</p></footer></div>"""
+
+
 html = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PaisaPair · UPI review lab</title>
+<title>PaisaPair · Payment review lab</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#102f31;font:16px/1.45 'Segoe UI',sans-serif}
 main{max-width:1040px;margin:32px auto;padding:0 20px}header,.meter,.route,.peers,nav{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
@@ -60,8 +105,14 @@ button[aria-pressed=true]{background:#114741;color:white}.route{font-size:14px;b
 summary,a{cursor:pointer;color:#006d61;font-weight:600}li{margin:7px 0}footer{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 td,th{padding:10px 12px;text-align:right;border-bottom:1px solid #dbe3de}th:first-child{text-align:left}footer p{font-size:14px}
 @media(max-width:730px){section{grid-template-columns:1fr}article,footer{padding:14px}td,th{padding:8px}main{padding:0 12px}}
+footer, #btc, #router {margin:25px 0}
+.jump{margin:20px 0 12px;display:flex;gap:18px;flex-wrap:wrap}
+.jump a{text-decoration:none;border-bottom:1px solid currentColor}
+#btc,#router{padding-top:24px;border-top:1px solid #b7c8c4}
 </style>
-<main><header><b>PaisaPair</b><span>UPI review lab &nbsp; / &nbsp; Synthetic data only</span></header>
+<main><header><b>PaisaPair</b><span>Payment review lab &nbsp; / &nbsp; Offline experiments</span></header>
+<nav class="jump"><a href="#upi">Synthetic UPI</a><a href="#btc">Real Bitcoin</a><a href="#router">Agent evaluation</a></nav>
+<div id="upi"><b class="tag">SYNTHETIC UPI</b>
 <h1>Same ₹3,000. Different histories.</h1>
 <p>Two senders pool six receipts of ₹600 each. Only the timing of other payers’ incoming funds changes.
 Switch models to see what the payment graph adds.</p>
@@ -72,7 +123,8 @@ Switch models to see what the payment graph adds.</p>
 <tbody>""" + row('Sender only','sender')+row('With graph','graph')+"""
 </tbody></table>
 <p>Each model targets a 15% review rate on the validation set. Actual test volumes differ. Model scores are for review prioritisation only. Synthetic labels and patterns were designed together. Real-world performance is unknown.</p>
-<small>This offline replay uses saved Qwen questions and graph outputs. The switch changes scoring only. No account is classified as guilty and no payment is executed or blocked.</small></footer></main>
+<small>This offline replay uses saved Qwen questions and graph outputs. The switch changes scoring only. No account is classified as guilty and no payment is executed or blocked.</small></footer></div>
+""" + bitcoin_panel() + routing_panel() + """</main>
 <script>
 const report="""+json.dumps(report)+""";
 const element=id=>document.getElementById(id);

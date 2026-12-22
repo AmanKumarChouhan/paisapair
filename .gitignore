@@ -8,3 +8,7 @@ __pycache__/
 *.db
 build/
 *.log
+*.csv
+*.zip
+*.parquet
+data/
